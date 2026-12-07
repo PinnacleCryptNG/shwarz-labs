@@ -20,6 +20,10 @@ img{display:block;max-width:100%}
 .top nav{display:flex;gap:26px;margin-left:auto}
 .top nav a{text-decoration:none;font-size:15px;color:var(--mute);transition:color .2s}
 .top nav a:hover{color:var(--ink)}
+.top nav .x{display:flex;align-items:center}
+.top nav .x svg{width:17px;height:17px;fill:currentColor}
+.xlink{color:var(--ink);font-weight:600}
+.xlink:hover{color:var(--red)}
 
 .hero{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(40px,6vw,88px) clamp(18px,4vw,56px) 72px;max-width:1440px;margin:0 auto}
 .hero>*{min-width:0}
