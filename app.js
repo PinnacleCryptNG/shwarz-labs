@@ -24,8 +24,9 @@ const WORK=[
  {name:'Mona Cosmetics',kind:'UGC creator',img:'monacos',url:'https://mona-cosmetics.vercel.app',what:'A portfolio that gets a beauty creator brand deals.'},
  {name:'King Shezy Global',kind:'Group of companies',img:'kingshezy',url:'https://king-shezy-global-nig-ltd.vercel.app',what:'Four businesses, one site: snacks, events, farm produce and laundry.'}
 ];
+const IDS={"trublu": "trublu", "sunbull": "sunbull", "of_hero": "ofada", "ct_hero": "coach", "hp_hero": "presets", "xquisite": "xquisite", "krm": "krm", "mona": "mona", "monacos": "monacos", "kingshezy": "kingshezy"};
 const card=w=>`
- <a class="card reveal" href="${w.url}" target="_blank" rel="noopener">
+ <a class="card reveal" id="${IDS[w.img]}" href="${w.url}" target="_blank" rel="noopener">
   <div class="shot"><img src="/img/w-${w.img}.webp" alt="${w.name} homepage" loading="lazy" width="1200" height="750"></div>
   <div class="meta"><h3>${w.name}</h3><span>${w.kind}</span></div>
   <p>${w.what}</p>
@@ -33,7 +34,7 @@ const card=w=>`
  </a>`;
 const pic=(k,s,alt)=>`<picture><source media="(max-width:600px)" srcset="/img/r-${k}-${s}-m.webp"><img src="/img/r-${k}-${s}.webp" alt="${alt}" loading="lazy" width="1200" height="750" draggable="false"></picture>`;
 $('#baList').innerHTML=REDESIGNS.map((r,i)=>`
- <article class="ba-item reveal">
+ <article class="ba-item reveal" id="${r.k}">
   <div class="ba" style="--p:50%">
    <div class="ba-pane before">${pic(r.k,'before',r.name+' current website')}</div>
    <div class="ba-pane after">${pic(r.k,'after',r.name+' redesign by Schwarz Labs')}</div>
@@ -49,9 +50,13 @@ $('#baList').innerHTML=REDESIGNS.map((r,i)=>`
    <a class="open" href="${r.url}" target="_blank" rel="noopener">Open the preview <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
   </div>
  </article>`).join('');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.querySelectorAll('.ba').forEach(b=>{
- const r=b.querySelector('.ba-range');
- r.addEventListener('input',()=>b.style.setProperty('--p',r.value+'%'));
+ const r=b.querySelector('.ba-range');let touched=false;
+ r.addEventListener('input',()=>{touched=true;b.classList.remove('hint');b.style.setProperty('--p',r.value+'%')});
+ if(still)return;
+ const hio=new IntersectionObserver(es=>{if(es[0].isIntersecting){hio.disconnect();setTimeout(()=>{if(touched)return;b.classList.add('hint');const keys=[50,28,72,50];keys.forEach((v,i)=>setTimeout(()=>{if(!touched){b.style.setProperty('--p',v+'%');r.value=v}},i*650));setTimeout(()=>b.classList.remove('hint'),keys.length*650)},400)}},{threshold:.6});
+ hio.observe(b);
 });
 $('#moreRedesigns').innerHTML=MORE.map(card).join('');
 $('#concepts').innerHTML=CONCEPTS.map(card).join('');
@@ -112,3 +117,15 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 let started=false;
 const lio=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;setTimeout(build,900)}},{threshold:.4});
 lio.observe($('#lab'));
+
+const bar=$('#progress');
+const onScroll=()=>{const h=document.documentElement;bar.style.transform=`scaleX(${h.scrollTop/((h.scrollHeight-h.clientHeight)||1)})`};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,n=+el.dataset.n;if(still){el.textContent=n;return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>cio.observe(el));
+
+if(matchMedia('(hover:hover)').matches&&!still){const hero=$('.hero');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');hero.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')})}
+const jump=()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({block:'start',behavior:'instant'})};
+addEventListener('load',()=>setTimeout(jump,50));
+document.fonts&&document.fonts.ready.then(()=>setTimeout(jump,80));
