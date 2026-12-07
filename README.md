@@ -4,4 +4,4 @@ Agency site for Schwarz Labs: landing pages, business websites and sales pages b
 
 Plain HTML, CSS and JS, no build step. Run locally with `python3 -m http.server` and open http://localhost:8000.
 
-Work thumbnails are screenshots of the live sites they link to. Demo photos are from Pexels (credits in the site footer).
+Work thumbnails are screenshots of the live sites they link to. Demo photos are from Pexels.
