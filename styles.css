@@ -81,7 +81,7 @@ h1 .w:nth-child(2){animation-delay:.08s}h1 .w:nth-child(3){animation-delay:.16s}
 .lab-note a{color:var(--red);font-weight:600}
 
 section h2{font-size:clamp(38px,5vw,72px);line-height:1.02;letter-spacing:-.045em;font-weight:300}
-.speed,.work,.pricing,.how,.faq{max-width:1440px;margin:0 auto;padding:96px clamp(18px,4vw,56px)}
+.speed,.redesigns,.work,.pricing,.how,.faq{max-width:1440px;margin:0 auto;padding:96px clamp(18px,4vw,56px)}
 .speed{border-top:1px solid var(--line)}
 .compare{margin-top:40px;border-top:2px solid var(--ink)}
 .crow{display:grid;grid-template-columns:1.1fr 1fr 1fr;padding:18px 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.6vw,22px);align-items:baseline}
@@ -96,7 +96,10 @@ section h2{font-size:clamp(38px,5vw,72px);line-height:1.02;letter-spacing:-.045e
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:28px 24px}
 .card{grid-column:span 2;text-decoration:none;display:flex;flex-direction:column;gap:10px}
 .card.big{grid-column:span 2}
-.card:nth-child(4),.card:nth-child(5),.card:nth-child(9),.card:nth-child(10){grid-column:span 3}
+.grid>.card:nth-child(4),.grid>.card:nth-child(5){grid-column:span 3}
+.grid.three .card,.grid.two .card{grid-column:span 1}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.grid.two{grid-template-columns:repeat(2,1fr);margin-top:64px}
 .shot{position:relative;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:#fff;aspect-ratio:16/10}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .card:hover .shot img{transform:scale(1.04)}
@@ -109,6 +112,38 @@ section h2{font-size:clamp(38px,5vw,72px);line-height:1.02;letter-spacing:-.045e
 .open svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .3s}
 .card:hover .open{color:var(--red)}
 .card:hover .open svg{transform:translate(2px,-2px)}
+
+.ba-list{display:grid;gap:88px}
+.ba-item{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.ba-item>*{min-width:0}
+.ba-item:nth-child(even){grid-template-columns:1fr 1.55fr}
+.ba-item:nth-child(even) .ba{order:2}
+.ba{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.ba-pane{position:absolute;inset:0}
+.ba-pane img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ba-pane.after{clip-path:inset(0 0 0 var(--p))}
+.ba-tag{position:absolute;top:12px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:2px;pointer-events:none}
+.ba-tag.l{left:12px;background:rgba(11,11,11,.78);color:var(--ink)}
+.ba-tag.r{right:12px;background:var(--red);color:var(--paper)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:var(--ink);pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.ba-line i{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.ba-line i::before,.ba-line i::after{content:'';position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border:solid var(--ink);border-width:0 0 2px 2px}
+.ba-line i::before{left:9px;transform:rotate(45deg)}
+.ba-line i::after{right:9px;transform:rotate(-135deg)}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;-webkit-appearance:none;appearance:none}
+.ba-range::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:100vh}
+.ba-range::-moz-range-thumb{width:4px;height:100vh;border:0}
+.ba-range:focus-visible~.ba-line i{outline:3px solid var(--red);outline-offset:2px}
+.ba-num{font-size:14px;font-weight:600;color:var(--red);letter-spacing:.12em}
+.ba-copy h3{font-size:clamp(26px,2.6vw,36px);font-weight:400;letter-spacing:-.03em;line-height:1.08;margin-top:8px}
+.ba-kind{display:block;color:var(--mute);font-size:15px;margin-top:6px}
+.ba-copy dl{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;margin:22px 0 22px;border-top:1px solid var(--line);padding-top:18px}
+.ba-copy dt{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.ba-copy dt:nth-of-type(2){color:var(--red)}
+.ba-copy dd{color:var(--body);font-size:16px}
+.ba-copy .open{text-decoration:none}
+.ba-copy .open:hover{color:var(--red)}
+.ba-copy .open:hover svg{transform:translate(2px,-2px)}
 
 .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:26px 24px;display:flex;flex-direction:column}
@@ -165,8 +200,11 @@ section h2{font-size:clamp(38px,5vw,72px);line-height:1.02;letter-spacing:-.045e
  .top nav{display:none}
  .top .btn{margin-left:auto}
  .grid{grid-template-columns:1fr 1fr}
- .card,.card.big,.card:nth-child(4),.card:nth-child(5),.card:nth-child(9),.card:nth-child(10){grid-column:span 1}
- .card:first-child{grid-column:span 2}
+ .grid .card,.grid>.card:nth-child(4),.grid>.card:nth-child(5){grid-column:span 1}
+ .grid>.card:first-child{grid-column:span 2}
+ .grid.two>.card:first-child{grid-column:span 1}
+ .grid.three{grid-template-columns:1fr 1fr}
+ .ba-item,.ba-item:nth-child(even){grid-template-columns:1fr}
 }
 @media (max-width:600px){
  body{font-size:16px}
@@ -181,10 +219,15 @@ section h2{font-size:clamp(38px,5vw,72px);line-height:1.02;letter-spacing:-.045e
  .lab-form .row{flex-direction:column}
  .draft{aspect-ratio:auto;gap:14px}
  .d-img{aspect-ratio:4/5}
- .grid{grid-template-columns:1fr}
- .card:first-child{grid-column:span 1}
+ .grid,.grid.three,.grid.two{grid-template-columns:1fr}
+ .grid>.card:first-child{grid-column:span 1}
+ .ba-list{gap:56px}
+ .ba{aspect-ratio:4/5}
+ .ba-item:nth-child(even) .ba{order:0}
+ .ba-copy dl{grid-template-columns:1fr}
+ .ba-copy dt{margin-top:6px}
  .plans,.steps{grid-template-columns:1fr}
- .speed,.work,.pricing,.how,.faq{padding:64px 16px}
+ .speed,.redesigns,.work,.pricing,.how,.faq{padding:64px 16px}
  .crow{grid-template-columns:1fr 1fr;row-gap:4px}
  .crow span:first-child{grid-column:1/-1;font-weight:600;font-size:15px;color:var(--mute)}
  .crow.head span:first-child{display:none}

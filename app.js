@@ -1,25 +1,61 @@
 const $=s=>document.querySelector(s);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const REDESIGNS=[
+ {k:'magnolia',name:'Magnolia Court Boutique Hotel',kind:'Boutique hotel · Melbourne',url:'https://magnolia-court-preview.vercel.app',was:'Built for desktops in the early 2000s. On a phone, guests pinch and zoom to find a room.',now:'Guests pick why they are visiting and for how many nights, and the page suggests a room.'},
+ {k:'tm',name:'TM Garden Design',kind:'Landscape design · Ohio',url:'https://tm-garden-design-preview.vercel.app',was:'Last updated in 2012, still advertising an offer that ended that September.',now:'Pick a garden style and features, and the page sketches a plan you can text to the designer.'},
+ {k:'atx',name:'ATX Flowers',kind:'Florist · Austin',url:'https://atx-flowers-preview.vercel.app',was:'A logo, a login button and a wall of text before the first bouquet.',now:'Check delivery by zip code, then see three real bouquets for your occasion and budget.'},
+ {k:'cu',name:'Cú-Chulainn Driving Lessons',kind:'Driving school · Cork',url:'https://cu-chulainn-preview.vercel.app',was:'Spills off the side of a phone, with prices on a separate page.',now:'Plan your lessons and watch them laid out as a road to your test, with the total price.'},
+ {k:'mutz',name:'Mutz N Moggies',kind:'Pet grooming · Leeds',url:'https://mutz-n-moggies-preview.vercel.app',was:'A stock template where the only way to book is to call.',now:'Tap your pet\u2019s size, coat and needs, and the page writes the booking text for you.'}
+];
+const MORE=[
+ {name:'TruBlu Pool & Spa',kind:'Redesign · pool service',img:'trublu',url:'https://pinnaclecryptng.github.io/trublu-pool-spa-redesign-demo/',what:'A dated local site rebuilt to get quote requests.'},
+ {name:'Sunbull Solar',kind:'Redesign · solar installer',img:'sunbull',url:'https://pinnaclecryptng.github.io/sunbull-solar-redesign-demo/',what:'Rebuilt around one action: book a free bill review.'}
+];
+const CONCEPTS=[
+ {name:'Ofada House',kind:'Restaurant',img:'of_hero',url:'https://ofada-house-demo.vercel.app',what:'The cart is a plate. Tap a dish and it lands on it.'},
+ {name:'Coach Tolu',kind:'Fitness coach',img:'ct_hero',url:'https://coach-tolu-demo.vercel.app',what:'Answer three questions and the page draws your first training week.'},
+ {name:'Harmattan Presets',kind:'Digital product',img:'hp_hero',url:'https://harmattan-presets-demo.vercel.app',what:'Try the preset on your own photo before you pay.'}
+];
 const WORK=[
- {name:'Ofada House',kind:'Restaurant · concept',img:'of_hero',url:'https://ofada-house-demo.vercel.app',what:'The cart is a plate. Tap a dish and it lands on it.',fresh:true},
- {name:'Coach Tolu',kind:'Fitness coach · concept',img:'ct_hero',url:'https://coach-tolu-demo.vercel.app',what:'Answer three questions and the page draws your first training week.',fresh:true},
- {name:'Harmattan Presets',kind:'Digital product · concept',img:'hp_hero',url:'https://harmattan-presets-demo.vercel.app',what:'Try the preset on your own photo before you pay.',fresh:true},
  {name:'XQUISITE',kind:'Fashion house',img:'xquisite',url:'https://xquisite-fashion-demo.vercel.app',what:'A quiet, editorial store for contemporary womenswear.'},
  {name:'KRM Gadgets',kind:'Electronics store',img:'krm',url:'https://krm-gadgets.vercel.app',what:'Phones, laptops and audio, with a clean catalogue and cart.'},
  {name:'Mona Fashion',kind:'Bespoke tailoring',img:'mona',url:'https://mona-fashion-nine.vercel.app',what:'Owambe couture, made to your measurements.'},
  {name:'Mona Cosmetics',kind:'UGC creator',img:'monacos',url:'https://mona-cosmetics.vercel.app',what:'A portfolio that gets a beauty creator brand deals.'},
- {name:'King Shezy Global',kind:'Group of companies',img:'kingshezy',url:'https://king-shezy-global-nig-ltd.vercel.app',what:'Four businesses, one site: snacks, events, farm produce and laundry.'},
- {name:'TruBlu Pool & Spa',kind:'Redesign · pool service',img:'trublu',url:'https://pinnaclecryptng.github.io/trublu-pool-spa-redesign-demo/',what:'A dated local site rebuilt to get quote requests.'},
- {name:'Sunbull Solar',kind:'Redesign · solar installer',img:'sunbull',url:'https://pinnaclecryptng.github.io/sunbull-solar-redesign-demo/',what:'Rebuilt around one action: book a free bill review.'}
+ {name:'King Shezy Global',kind:'Group of companies',img:'kingshezy',url:'https://king-shezy-global-nig-ltd.vercel.app',what:'Four businesses, one site: snacks, events, farm produce and laundry.'}
 ];
-$('#grid').innerHTML=WORK.map((w,i)=>`
- <a class="card reveal${i<3?' big':''}" href="${w.url}" target="_blank" rel="noopener">
-  <div class="shot"><img src="/img/w-${w.img}.webp" alt="${w.name} homepage" loading="lazy" width="1200" height="750">${w.fresh?'<span class="new">New</span>':''}</div>
+const card=w=>`
+ <a class="card reveal" href="${w.url}" target="_blank" rel="noopener">
+  <div class="shot"><img src="/img/w-${w.img}.webp" alt="${w.name} homepage" loading="lazy" width="1200" height="750"></div>
   <div class="meta"><h3>${w.name}</h3><span>${w.kind}</span></div>
   <p>${w.what}</p>
   <span class="open">Open the live site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
- </a>`).join('');
+ </a>`;
+const pic=(k,s,alt)=>`<picture><source media="(max-width:600px)" srcset="/img/r-${k}-${s}-m.webp"><img src="/img/r-${k}-${s}.webp" alt="${alt}" loading="lazy" width="1200" height="750" draggable="false"></picture>`;
+$('#baList').innerHTML=REDESIGNS.map((r,i)=>`
+ <article class="ba-item reveal">
+  <div class="ba" style="--p:50%">
+   <div class="ba-pane before">${pic(r.k,'before',r.name+' current website')}</div>
+   <div class="ba-pane after">${pic(r.k,'after',r.name+' redesign by Schwarz Labs')}</div>
+   <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
+   <span class="ba-line" aria-hidden="true"><i></i></span>
+   <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare the old ${r.name} site with the redesign">
+  </div>
+  <div class="ba-copy">
+   <span class="ba-num">${String(i+1).padStart(2,'0')}</span>
+   <h3>${r.name}</h3>
+   <span class="ba-kind">${r.kind}</span>
+   <dl><dt>Before</dt><dd>${r.was}</dd><dt>After</dt><dd>${r.now}</dd></dl>
+   <a class="open" href="${r.url}" target="_blank" rel="noopener">Open the preview <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+  </div>
+ </article>`).join('');
+document.querySelectorAll('.ba').forEach(b=>{
+ const r=b.querySelector('.ba-range');
+ r.addEventListener('input',()=>b.style.setProperty('--p',r.value+'%'));
+});
+$('#moreRedesigns').innerHTML=MORE.map(card).join('');
+$('#concepts').innerHTML=CONCEPTS.map(card).join('');
+$('#grid').innerHTML=WORK.map(card).join('');
 
 const KINDS={
  restaurant:{img:'d-restaurant',accent:'#C8401E',bg:'#FBF3E8',nav:['Menu','Delivery','Reviews'],h:n=>`Hot food from ${n}, ordered in two taps.`,s:'Fresh every morning. Delivered in 45 minutes.',cta:'Order now',cards:['Today\u2019s menu','Delivery areas','What people say']},
