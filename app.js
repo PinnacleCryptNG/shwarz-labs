@@ -2,12 +2,12 @@ const $=s=>document.querySelector(s);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const WORK=[
- {name:'Ofada House',kind:'Restaurant · concept',img:'of_hero',url:'https://ofada-house-demo.vercel.app',what:'The cart is a plate. Tap a dish and it lands on it, then order on WhatsApp.',fresh:true},
+ {name:'Ofada House',kind:'Restaurant · concept',img:'of_hero',url:'https://ofada-house-demo.vercel.app',what:'The cart is a plate. Tap a dish and it lands on it.',fresh:true},
  {name:'Coach Tolu',kind:'Fitness coach · concept',img:'ct_hero',url:'https://coach-tolu-demo.vercel.app',what:'Answer three questions and the page draws your first training week.',fresh:true},
  {name:'Harmattan Presets',kind:'Digital product · concept',img:'hp_hero',url:'https://harmattan-presets-demo.vercel.app',what:'Try the preset on your own photo before you pay.',fresh:true},
  {name:'XQUISITE',kind:'Fashion house',img:'xquisite',url:'https://xquisite-fashion-demo.vercel.app',what:'A quiet, editorial store for contemporary womenswear.'},
  {name:'KRM Gadgets',kind:'Electronics store',img:'krm',url:'https://krm-gadgets.vercel.app',what:'Phones, laptops and audio, with a clean catalogue and cart.'},
- {name:'Mona Fashion',kind:'Bespoke tailoring',img:'mona',url:'https://mona-fashion-nine.vercel.app',what:'Owambe couture with measurements and orders on WhatsApp.'},
+ {name:'Mona Fashion',kind:'Bespoke tailoring',img:'mona',url:'https://mona-fashion-nine.vercel.app',what:'Owambe couture, made to your measurements.'},
  {name:'Mona Cosmetics',kind:'UGC creator',img:'monacos',url:'https://mona-cosmetics.vercel.app',what:'A portfolio that gets a beauty creator brand deals.'},
  {name:'King Shezy Global',kind:'Group of companies',img:'kingshezy',url:'https://king-shezy-global-nig-ltd.vercel.app',what:'Four businesses, one site: snacks, events, farm produce and laundry.'},
  {name:'TruBlu Pool & Spa',kind:'Redesign · pool service',img:'trublu',url:'https://pinnaclecryptng.github.io/trublu-pool-spa-redesign-demo/',what:'A dated local site rebuilt to get quote requests.'},
@@ -22,7 +22,7 @@ $('#grid').innerHTML=WORK.map((w,i)=>`
  </a>`).join('');
 
 const KINDS={
- restaurant:{img:'d-restaurant',accent:'#C8401E',bg:'#FBF3E8',nav:['Menu','Delivery','Reviews'],h:n=>`Hot food from ${n}, ordered in two taps.`,s:'Fresh every morning. Delivered in 45 minutes.',cta:'Order on WhatsApp',cards:['Today\u2019s menu','Delivery areas','What people say']},
+ restaurant:{img:'d-restaurant',accent:'#C8401E',bg:'#FBF3E8',nav:['Menu','Delivery','Reviews'],h:n=>`Hot food from ${n}, ordered in two taps.`,s:'Fresh every morning. Delivered in 45 minutes.',cta:'Order now',cards:['Today\u2019s menu','Delivery areas','What people say']},
  coach:{img:'d-coach',accent:'#1F4FD8',bg:'#EEF1F7',nav:['Programs','Results','Prices'],h:n=>`Train with ${n}. First week free.`,s:'Online or in person. Plans that fit your week.',cta:'Book a free call',cards:['Programs','Client results','Prices']},
  shop:{img:'d-shop',accent:'#111111',bg:'#F5F1EC',nav:['New in','Sizes','Delivery'],h:n=>`New in at ${n}.`,s:'Made in small batches. Delivered nationwide.',cta:'Shop the drop',cards:['Bestsellers','Size guide','Delivery & returns']},
  creator:{img:'d-creator',accent:'#7A3FD1',bg:'#F4EFFA',nav:['The guide','Reviews','FAQ'],h:n=>`Learn it from ${n}.`,s:'The step-by-step guide you wish you had sooner.',cta:'Get the guide',cards:['What\u2019s inside','Reader reviews','Price']}
@@ -67,7 +67,7 @@ function build(){
 function finish(){
  clearInterval(timer);tick();
  const lab=$('#lab');lab.classList.remove('building');lab.classList.add('done');
- $('#labNote').innerHTML=`Rough draft done in ${parseFloat($('#clock').textContent.slice(3))} seconds. A real build takes us 48 hours, with your words, photos and payment links. <a href="https://wa.me/2349110383545?text=${encodeURIComponent('Hi Shwarz Labs, I want a real version of the '+kind+' site for '+($('#bizName').value.trim()||'my business')+'.')}" target="_blank" rel="noopener">Get the real one</a>`;
+ $('#labNote').innerHTML=`Rough draft done in ${parseFloat($('#clock').textContent.slice(3))} seconds. A real build takes us 48 hours, with your words, photos and payment links. <a href="https://x.com/schwarzlabs" target="_blank" rel="noopener">Get the real one</a>`;
 }
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
